@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alternativas a Fitco - Presentación</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --panel: #ffffff;
+      --muted: #64748b;
+      --line: #e2e8f0;
+      --slate-50: #f8fafc;
+      --slate-100: #f1f5f9;
+      --slate-200: #e2e8f0;
+      --slate-700: #334155;
+      --slate-900: #0f172a;
+      --indigo: #4f46e5;
+      --emerald-bg: #ecfdf5;
+      --emerald-text: #065f46;
+      --amber-bg: #fffbeb;
+      --amber-text: #92400e;
+      --red-bg: #fef2f2;
+      --red-text: #991b1b;
+      --shadow: 0 25px 60px rgba(0,0,0,.28);
+      --radius: 22px;
+    }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; margin: 0; }
+    body {
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--slate-900);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .app {
+      width: min(1200px, 100%);
+      aspect-ratio: 16 / 9;
+      background: var(--panel);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+    .progress-track { height: 6px; background: var(--slate-100); }
+    .progress-bar { height: 100%; width: 0%; background: var(--indigo); transition: width .25s ease; }
+    .slide-wrap {
+      flex: 1;
+      position: relative;
+      overflow: hidden;
+      background: #fff;
+    }
+    .slide {
+      position: absolute;
+      inset: 0;
+      padding: 40px 48px;
+      display: flex;
+      flex-direction: column;
+      opacity: 0;
+      transform: translateX(18px);
+      transition: opacity .25s ease, transform .25s ease;
+      pointer-events: none;
+    }
+    .slide.active {
+      opacity: 1;
+      transform: translateX(0);
+      pointer-events: auto;
+    }
+    .title-center { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; gap: 24px; }
+    .award-icon {
+      width: 96px; height: 96px; border-radius: 999px; background: #e0e7ff; color: var(--indigo);
+      display: grid; place-items: center; font-size: 40px; font-weight: 800;
+    }
+    h1, h2, h3, p { margin: 0; }
+    .h1 { font-size: clamp(2.6rem, 5vw, 4.4rem); font-weight: 800; letter-spacing: -.03em; }
+    .subtitle { font-size: clamp(1.25rem, 2.3vw, 2rem); color: var(--muted); font-weight: 300; }
+    .author {
+      margin-top: 22px; padding-top: 22px; width: 260px; border-top: 1px solid var(--line);
+      color: #64748b; text-transform: uppercase; letter-spacing: .18em; font-weight: 600; font-size: .92rem;
+    }
+    .section-title { font-size: clamp(2rem, 3vw, 2.6rem); font-weight: 800; margin-bottom: 28px; }
+    .content-text { font-size: 1.1rem; line-height: 1.7; color: #374151; }
+    .soft-card { background: var(--slate-50); border: 1px solid var(--slate-200); border-radius: 18px; padding: 24px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    .check-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 18px; margin-top: 18px; }
+    .item { display: flex; align-items: flex-start; gap: 10px; color: #334155; }
+    .check, .warn, .cross, .star { font-weight: 800; line-height: 1.2; }
+    .check { color: #059669; }
+    .warn { color: #d97706; }
+    .cross { color: #dc2626; }
+    .provider-head { display: flex; gap: 16px; align-items: center; margin-bottom: 24px; }
+    .rank {
+      width: 64px; height: 64px; border-radius: 18px; background: var(--indigo); color: white;
+      display: grid; place-items: center; font-size: 1.9rem; font-weight: 800; box-shadow: 0 12px 30px rgba(79,70,229,.22);
+      flex-shrink: 0;
+    }
+    .provider-title { font-size: clamp(2rem, 3vw, 2.6rem); font-weight: 800; }
+    .provider-desc { font-size: 1.16rem; color: var(--muted); margin-top: 4px; }
+    .provider-grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: 24px; flex: 1; min-height: 0; }
+    .stack { display: flex; flex-direction: column; gap: 18px; min-height: 0; }
+    .pill-card { border-radius: 18px; padding: 22px; border: 1px solid transparent; }
+    .pill-card h3 { font-size: 1.08rem; margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
+    .pill-card ul { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 10px; }
+    .pill-card li { display: flex; align-items: flex-start; gap: 10px; line-height: 1.5; }
+    .dot { width: 7px; height: 7px; border-radius: 50%; margin-top: 9px; flex-shrink: 0; }
+    .success { background: var(--emerald-bg); border-color: #d1fae5; color: var(--emerald-text); }
+    .success .dot { background: #10b981; }
+    .warning { background: var(--amber-bg); border-color: #fde68a; color: var(--amber-text); }
+    .warning .dot { background: #f59e0b; }
+    .danger { background: var(--red-bg); border-color: #fecaca; color: var(--red-text); }
+    .danger .dot { background: #ef4444; }
+    .quote { background: var(--slate-50); border: 1px solid var(--slate-200); border-radius: 18px; padding: 20px 22px; color: #1e293b; font-style: italic; margin-top: auto; }
+    .shot {
+      position: relative; overflow: hidden; border: 1px solid var(--slate-200); border-radius: 22px; background: #e2e8f0;
+      min-height: 360px; box-shadow: inset 0 0 0 1px rgba(255,255,255,.2);
+    }
+    .shot img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+    .shot::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,.18), transparent 35%); pointer-events: none; }
+    .url-badge {
+      position: absolute; left: 16px; bottom: 16px; z-index: 2; background: rgba(255,255,255,.92); color: var(--slate-700);
+      border-radius: 12px; padding: 8px 12px; font-size: .92rem; font-weight: 600; box-shadow: 0 4px 14px rgba(0,0,0,.12);
+      max-width: calc(100% - 32px); overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
+    }
+    .warning-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; flex: 1; }
+    .warning-shot { filter: grayscale(1); opacity: .86; }
+    .final-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; flex: 1; }
+    .hero-rec {
+      grid-column: 1 / -1; background: var(--indigo); color: white; border-radius: 22px; padding: 28px; position: relative; overflow: hidden;
+      box-shadow: 0 20px 40px rgba(79,70,229,.28);
+    }
+    .hero-rec::before {
+      content: ""; position: absolute; width: 270px; height: 270px; border-radius: 50%; background: rgba(255,255,255,.11);
+      right: -80px; top: -90px; filter: blur(12px);
+    }
+    .hero-inner { position: relative; z-index: 1; display: flex; align-items: center; gap: 24px; }
+    .hero-badge {
+      width: 96px; height: 96px; border-radius: 22px; background: white; color: var(--indigo); display: grid; place-items: center;
+      font-size: 2.2rem; font-weight: 900; flex-shrink: 0;
+    }
+    .hero-title { font-size: 2rem; font-weight: 800; display: flex; align-items: center; gap: 10px; }
+    .hero-sub { color: #c7d2fe; font-size: 1.08rem; margin-top: 6px; margin-bottom: 16px; }
+    .hero-list { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 18px; }
+    .hero-list .item { color: #eef2ff; }
+    .small-card { background: var(--slate-50); border: 1px solid var(--slate-200); border-radius: 20px; padding: 22px; display: flex; flex-direction: column; }
+    .small-head { display: flex; gap: 12px; align-items: center; margin-bottom: 14px; }
+    .small-rank { width: 40px; height: 40px; border-radius: 12px; background: var(--slate-200); color: #475569; display: grid; place-items: center; font-weight: 800; }
+    .small-title { font-size: 1.2rem; font-weight: 800; }
+    .small-body { color: var(--muted); line-height: 1.6; }
+    .mention-list { display: flex; flex-direction: column; gap: 14px; margin-top: 8px; }
+    .mention-row { display: flex; justify-content: space-between; gap: 10px; align-items: center; }
+    .mention-row span:last-child { color: var(--muted); font-size: .92rem; text-align: right; }
+    .controls {
+      height: 64px; border-top: 1px solid var(--slate-100); background: rgba(248,250,252,.8);
+      display: flex; align-items: center; justify-content: space-between; padding: 0 24px;
+    }
+    .counter { color: #94a3b8; font-size: .95rem; font-weight: 600; }
+    .btns { display: flex; gap: 8px; }
+    button {
+      border: 0; background: transparent; color: #475569; width: 42px; height: 42px; border-radius: 12px; font-size: 1.2rem; cursor: pointer;
+      transition: background .18s ease, opacity .18s ease, transform .18s ease;
+    }
+    button:hover:not(:disabled) { background: var(--slate-200); transform: translateY(-1px); }
+    button:disabled { opacity: .45; cursor: not-allowed; }
+    .instructions { margin-top: 18px; color: #94a3b8; font-size: .9rem; display: flex; align-items: center; gap: 8px; }
+    kbd {
+      background: #1e293b; color: #cbd5e1; border-radius: 8px; padding: 5px 8px; font: 600 .78rem ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    a { color: inherit; }
+
+    @media (max-width: 980px) {
+      body { padding: 10px; justify-content: flex-start; }
+      .app { aspect-ratio: auto; min-height: calc(100vh - 90px); }
+      .slide { padding: 26px 22px; overflow: auto; }
+      .grid-2, .provider-grid, .warning-layout, .final-grid, .hero-list, .check-grid { grid-template-columns: 1fr; }
+      .hero-inner { flex-direction: column; align-items: flex-start; }
+      .shot { min-height: 260px; }
+      .controls { padding: 0 16px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="progress-track"><div class="progress-bar" id="progressBar"></div></div>
+    <div class="slide-wrap" id="slideWrap"></div>
+    <div class="controls">
+      <div class="counter" id="counter">1 / 8</div>
+      <div class="btns">
+        <button id="prevBtn" aria-label="Anterior">←</button>
+        <button id="nextBtn" aria-label="Siguiente">→</button>
+      </div>
+    </div>
+  </div>
+  <div class="instructions">Usa las flechas <kbd>←</kbd> <kbd>→</kbd> o espacio para navegar. Porque claro, hasta las presentaciones necesitan GPS.</div>
+
+  <script>
+    const slides = [
+      {
+        type: 'title',
+        title: 'Alternativas a Fitco',
+        subtitle: 'Análisis y Recomendación Ejecutiva para Fitform',
+        author: 'Estudio Boutique de Pilates'
+      },
+      {
+        type: 'content',
+        title: 'Contexto: Fitco vs. Necesidades de Fitform',
+        paragraph: '<strong>Fitco</strong> es un "todo en uno" razonablemente completo para LatAm, pero presenta fricción en experiencia y personalización. Las reseñas mencionan pobre customización, UX/UI administrativo débil y bugs en la app.',
+        needs: [
+          'Reservas y waitlist impecables',
+          'Membresías, paquetes y pagos',
+          'Experiencia móvil y web premium',
+          'Operación de estudio boutique de pilates',
+          'Opción multisede',
+          'Marketing, CRM y reportes',
+          'Compatibilidad razonable con México/CDMX',
+          'Proveedor sólido y escalable'
+        ]
+      },
+      {
+        type: 'provider',
+        rank: 1,
+        name: 'bsport',
+        url: 'https://bsport.io',
+        description: 'La mejor combinación entre experiencia boutique, branding, marketing y viabilidad internacional.',
+        strengths: [
+          'Branding más premium que Fitco',
+          'Fuerte orientación a boutique fitness',
+          'Marketing/CRM mejor articulado',
+          'Soporte en español y buena historia internacional',
+          'Integración ClassPass',
+          'Mejor percepción de producto "moderno"'
+        ],
+        risks: [
+          'Pricing real probablemente sube con white-label y extras',
+          'Pick-a-spot para reformers menos documentado que la competencia',
+          'Apps públicas con ratings discretos (validar UX con demo)'
+        ],
+        conclusion: 'Si Fitform quiere salir de Fitco hacia algo más premium, más vendible y más "marca primero", bsport es un finalista muy serio.'
+      },
+      {
+        type: 'provider',
+        rank: 2,
+        name: 'Mariana Tek',
+        url: 'https://marianatek.com',
+        description: 'El competidor más elegante. Ideal si la prioridad es una experiencia boutique premium de altísimo nivel.',
+        strengths: [
+          'Probablemente el mejor fit "boutique pilates premium"',
+          'Pick-a-spot y floor plans para reformers',
+          'Marca/app muy pulida',
+          'Buena percepción de UX del lado cliente'
+        ],
+        risks: [
+          'Costo alto y poco transparente',
+          'Extras que se acumulan',
+          'Reportes de lentitud/performance',
+          'Limitación de Stripe Terminal en México'
+        ],
+        conclusion: 'Si el presupuesto no es el problema central y se busca la opción más aspiracional, esta es la más sexy del grupo.'
+      },
+      {
+        type: 'provider',
+        rank: 3,
+        name: 'WellnessLiving',
+        url: 'https://www.wellnessliving.com',
+        description: 'La mejor opción de valor por dinero. Suite robusta y económica.',
+        strengths: [
+          'Excelente costo-beneficio',
+          'Pricing más transparente (desde $69/mes)',
+          'Amplitud funcional alta',
+          'Migración de datos incluida',
+          'Bastante madura'
+        ],
+        risks: [
+          'Menos "boutique/luxury feel" que Mariana Tek o bsport',
+          'Backend más cargado ("busy")',
+          'Puede requerir más capacitación interna'
+        ],
+        conclusion: 'Si Fitform quiere una alternativa más robusta que Fitco sin irse al extremo premium-costoso, es una opción muy racional.'
+      },
+      {
+        type: 'provider',
+        rank: 4,
+        name: 'Mindbody',
+        url: 'https://www.mindbodyonline.com/business',
+        description: 'El gigante del sector. Potente pero con sensación de producto antiguo.',
+        strengths: [
+          'Muy completo y maduro',
+          'Pick-a-spot',
+          'Ecosistema enorme',
+          'Posibilidad de discovery en su app'
+        ],
+        risks: [
+          'Sensación de producto antiguo (clunky)',
+          'Costo total puede escalar fuerte',
+          'UX menos refinada para una boutique premium'
+        ],
+        conclusion: 'Sigue siendo potente, pero no es la primera recomendación salvo que busquen al proveedor más establecido sacrificando fineza.'
+      },
+      {
+        type: 'provider',
+        rank: 5,
+        name: 'Momence',
+        url: 'https://momence.com',
+        description: 'La opción "moderna social/comunidad". Foco mobile-first.',
+        strengths: [
+          'UX moderna',
+          'Buena comunicación y comunidad',
+          'Waitlist avanzada',
+          'App y mobile presence decentes'
+        ],
+        risks: [
+          'Menos prueba pública de profundidad para pilates premium',
+          'Opiniones mixtas en comunidades',
+          'Menor certidumbre para una recomendación de alto riesgo'
+        ],
+        conclusion: 'Interesante, pero se queda fuera del podio principal para las necesidades específicas de Fitform.'
+      },
+      {
+        type: 'warning',
+        title: 'Opción No Recomendada: Glofox',
+        name: 'Glofox',
+        url: 'https://www.glofox.com',
+        intro: 'Aunque Glofox tiene cosas atractivas (branded app, waitlist, automatización) y aparece mucho en búsquedas, presenta demasiadas señales de alerta.',
+        bullets: [
+          'Quejas recurrentes de pagos en foros.',
+          'Problemas técnicos reportados.',
+          'Comentarios bastante duros específicamente en comunidades de pilates.'
+        ],
+        conclusion: 'Conclusión: No es recomendable arriesgar la credibilidad poniéndola como primera línea para Fitform.'
+      },
+      {
+        type: 'final',
+        title: 'Recomendación Final'
+      }
+    ];
+
+    let current = 0;
+    const wrap = document.getElementById('slideWrap');
+    const progressBar = document.getElementById('progressBar');
+    const counter = document.getElementById('counter');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+
+    const shotUrl = (url) => `https://image.thum.io/get/width/1200/crop/900/noanimate/${url}`;
+
+    const listHTML = (items, mode = 'success') => `
+      <ul>${items.map(item => `<li><span class="dot"></span><span>${item}</span></li>`).join('')}</ul>
+    `;
+
+    function renderSlide(slide) {
+      if (slide.type === 'title') {
+        return `
+          <div class="slide active">
+            <div class="title-center">
+              <div class="award-icon">★</div>
+              <h1 class="h1">${slide.title}</h1>
+              <p class="subtitle">${slide.subtitle}</p>
+              <div class="author">${slide.author}</div>
+            </div>
+          </div>`;
+      }
+
+      if (slide.type === 'content') {
+        return `
+          <div class="slide active">
+            <h2 class="section-title">${slide.title}</h2>
+            <div style="flex:1; display:flex; align-items:center;">
+              <div class="content-text" style="width:100%; display:flex; flex-direction:column; gap:24px;">
+                <p>${slide.paragraph}</p>
+                <div class="soft-card">
+                  <h3 style="font-size:1.28rem; font-weight:800; color:#0f172a;">Lo que Fitform necesita:</h3>
+                  <div class="check-grid">
+                    ${slide.needs.map(item => `<div class="item"><span class="check">✓</span><span>${item}</span></div>`).join('')}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>`;
+      }
+
+      if (slide.type === 'provider') {
+        return `
+          <div class="slide active">
+            <div class="provider-head">
+              <div class="rank">#${slide.rank}</div>
+              <div>
+                <h2 class="provider-title">${slide.name}</h2>
+                <p class="provider-desc">${slide.description}</p>
+              </div>
+            </div>
+            <div class="provider-grid">
+              <div class="stack">
+                <div class="pill-card success">
+                  <h3><span class="check">✓</span> Fortalezas para Fitform</h3>
+                  ${listHTML(slide.strengths, 'success')}
+                </div>
+                <div class="pill-card warning">
+                  <h3><span class="warn">⚠</span> Riesgos</h3>
+                  ${listHTML(slide.risks, 'warning')}
+                </div>
+                <div class="quote">“${slide.conclusion}”</div>
+              </div>
+              <div class="shot">
+                <img src="${shotUrl(slide.url)}" alt="Screenshot de ${slide.name}" referrerpolicy="no-referrer" />
+                <div class="url-badge">${slide.url}</div>
+              </div>
+            </div>
+          </div>`;
+      }
+
+      if (slide.type === 'warning') {
+        return `
+          <div class="slide active">
+            <h2 class="section-title">${slide.title}</h2>
+            <div class="warning-layout">
+              <div style="display:flex; align-items:center;">
+                <div class="content-text" style="display:flex; flex-direction:column; gap:22px;">
+                  <p>${slide.intro}</p>
+                  <div class="pill-card danger">
+                    <h3><span class="warn">⚠</span> Señales Mixtas y Riesgos</h3>
+                    <ul>
+                      ${slide.bullets.map(item => `<li><span class="cross">✕</span><span>${item}</span></li>`).join('')}
+                    </ul>
+                  </div>
+                  <p style="font-weight:700; color:#0f172a;">${slide.conclusion}</p>
+                </div>
+              </div>
+              <div class="shot warning-shot">
+                <img src="${shotUrl(slide.url)}" alt="Screenshot de ${slide.name}" referrerpolicy="no-referrer" />
+              </div>
+            </div>
+          </div>`;
+      }
+
+      if (slide.type === 'final') {
+        return `
+          <div class="slide active">
+            <h2 class="section-title" style="text-align:center;">${slide.title}</h2>
+            <div class="final-grid">
+              <div class="hero-rec">
+                <div class="hero-inner">
+                  <div class="hero-badge">#1</div>
+                  <div>
+                    <div class="hero-title">bsport <span class="star">★</span></div>
+                    <div class="hero-sub">La opción más balanceada y recomendada.</div>
+                    <div class="hero-list">
+                      <div class="item"><span class="check">✓</span><span>Upgrade natural desde Fitco</span></div>
+                      <div class="item"><span class="check">✓</span><span>Orientación boutique fitness</span></div>
+                      <div class="item"><span class="check">✓</span><span>Fuerte en branding y app</span></div>
+                      <div class="item"><span class="check">✓</span><span>Soporte en español</span></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="small-card">
+                <div class="small-head">
+                  <div class="small-rank">#2</div>
+                  <div class="small-title">Mariana Tek</div>
+                </div>
+                <div class="small-body">La opción <strong>ultra-premium</strong>. Subiría a #1 solo si la prioridad absoluta es la experiencia más elegante, layouts de reformers y el presupuesto no es límite.</div>
+              </div>
+
+              <div class="small-card">
+                <div class="small-head">
+                  <div class="small-rank">#3</div>
+                  <div class="small-title">WellnessLiving</div>
+                </div>
+                <div class="small-body">La opción <strong>racional</strong>. Recomendada si se busca eficiencia en costo y robustez, sin pagar extra por el glamour del producto.</div>
+              </div>
+
+              <div class="small-card">
+                <div class="small-title" style="margin-bottom:8px;">Otras menciones</div>
+                <div class="mention-list">
+                  <div class="mention-row"><span><strong>Mindbody</strong></span><span>Muy grande, pero “clunky”</span></div>
+                  <div class="mention-row"><span><strong>Momence</strong></span><span>Moderna, pero opiniones mixtas</span></div>
+                </div>
+              </div>
+            </div>
+          </div>`;
+      }
+      return '';
+    }
+
+    function update() {
+      wrap.innerHTML = renderSlide(slides[current]);
+      progressBar.style.width = `${((current + 1) / slides.length) * 100}%`;
+      counter.textContent = `${current + 1} / ${slides.length}`;
+      prevBtn.disabled = current === 0;
+      nextBtn.disabled = current === slides.length - 1;
+    }
+
+    function next() { if (current < slides.length - 1) { current++; update(); } }
+    function prev() { if (current > 0) { current--; update(); } }
+
+    prevBtn.addEventListener('click', prev);
+    nextBtn.addEventListener('click', next);
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.code === 'Space') { e.preventDefault(); next(); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); prev(); }
+    });
+
+    update();
+  </script>
+</body>
+</html>
